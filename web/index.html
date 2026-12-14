@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ecosistema de innovación de Arequipa — Builders AQP</title>
+<meta name="description" content="Encuentra startups, incubadoras, universidades, comunidades tech, coworkings y eventos de Arequipa, Perú. Cada ficha enlaza a su fuente pública.">
+<link rel="icon" href="icono.png" type="image/png">
+<script>
+  // Antes de pintar, para que no parpadee el tema.
+  (() => {
+    let t = null;
+    try { t = localStorage.getItem('tema'); } catch {}
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<link rel="preload" href="iconos.svg" as="image" type="image/svg+xml">
+<link rel="preload" href="iconos3d.webp" as="image" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap row1">
+    <a class="brand" href="./" data-ir='{}' aria-label="Builders AQP, inicio"><span class="i3d" style="--fila:17" aria-hidden="true"></span><b>Builders AQP</b></a>
+
+    <form class="pill" id="buscador" role="search" aria-label="Buscar en el directorio">
+      <div class="seg seg-q">
+        <label for="q">Qué buscas</label>
+        <input id="q" type="text" placeholder="Nombre, tema o actividad" autocomplete="off" enterkeyhint="search"
+               role="combobox" aria-expanded="false" aria-controls="pop" aria-autocomplete="list">
+      </div>
+      <button class="seg" type="button" id="b-tipo" aria-expanded="false" aria-controls="pop"><span>Tipo</span><em id="v-tipo">Cualquiera</em></button>
+      <button class="seg" type="button" id="b-dist" aria-expanded="false" aria-controls="pop"><span>Distrito</span><em id="v-dist">Toda Arequipa</em></button>
+      <button class="go" type="submit" aria-label="Buscar"><svg class="i" aria-hidden="true"><use href="iconos.svg#buscar"/></svg></button>
+      <div id="pop" hidden></div>
+    </form>
+
+    <button class="pill-m" id="abrir-buscar" type="button" aria-haspopup="dialog">
+      <svg class="i" aria-hidden="true"><use href="iconos.svg#buscar"/></svg>
+      <span><b id="m-titulo">Empieza la búsqueda</b><small id="m-sub" hidden></small></span>
+    </button>
+
+    <div class="acts-top">
+      <a class="link-top" href="https://github.com/crafter-station/awesome-ecosistema-arequipa/issues/new">Sumar actor</a>
+      <button class="round solo-ancho" type="button" data-ir='{"guardados":true}' aria-label="Ver guardados"><svg class="i" aria-hidden="true"><use href="iconos.svg#corazon"/></svg></button>
+      <button class="round" id="tema" type="button" aria-label="Cambiar a modo oscuro"><svg class="i" aria-hidden="true"><use href="iconos.svg#tema"/></svg></button>
+    </div>
+  </div>
+  <nav class="wrap tabs" id="tabs" aria-label="Explorar por objetivo"></nav>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <section id="inicio" hidden>
+    <div class="wrap intro">
+      <h1>Encuentra a quienes innovan en Arequipa</h1>
+      <p id="resumen"></p>
+    </div>
+    <div id="filas"></div>
+  </section>
+
+  <section id="resultados" class="wrap" hidden aria-labelledby="r-titulo">
+    <div class="panel">
+      <div class="r-head">
+        <h1 id="r-titulo" aria-live="polite"></h1>
+        <p id="r-nota"></p>
+        <div id="chips" class="chips"></div>
+      </div>
+      <div id="grid"></div>
+      <button id="mas" class="btn btn-line" type="button" hidden></button>
+    </div>
+    <div class="mapbox" id="mapbox"><div id="mapa" role="region" aria-label="Mapa de resultados"></div></div>
+  </section>
+</main>
+
+<button class="flota" id="flota" type="button" hidden></button>
+
+<footer>
+  <div class="wrap foot">
+    <div><h2>Explora</h2><ul>
+      <li><a href="https://ecosistemarequipa.com/guia">Guía del ecosistema</a></li>
+      <li><a href="https://www.pampam.city/ecosistema-de-innovacion-de-arequipa-5cJmBIAEiXBQ0yQw4bfp">Mapa PamPam</a></li>
+      <li><a href="https://tiermaker.com/list/technology/ecosistema-de-innovacin-de-arequipa-19907354/6679308">Ranking TierMaker</a></li>
+    </ul></div>
+    <div><h2>Participa</h2><ul>
+      <li><a href="https://chat.whatsapp.com/DRnsjRXsGAnBIHDbURndIn?mode=gi_t">Grupo de WhatsApp</a></li>
+      <li><a href="https://github.com/crafter-station/awesome-ecosistema-arequipa/issues/new">Sumar un actor</a></li>
+      <li><a href="https://github.com/crafter-station/awesome-ecosistema-arequipa">Repositorio en GitHub</a></li>
+    </ul></div>
+    <div><h2>Datos</h2><ul>
+      <li><a href="../data/ecosistema_arequipa.csv" download>Descargar CSV</a></li>
+      <li><a href="https://ignacio-velasquez.notion.site/Directorio-Ecosistema-Arequipa-3f2da2435b468151bbadd79211050be0">Base en Notion</a></li>
+      <li><a href="../assets/covers/SOURCES.md">Créditos de imágenes</a></li>
+    </ul></div>
+    <p class="legal">Builders AQP. Datos bajo licencia CC BY 4.0; las imágenes pertenecen a sus autores.</p>
+  </div>
+</footer>
+
+<nav class="abajo" aria-label="Principal">
+  <button type="button" data-ir="{}" data-nav="explora"><svg class="i" aria-hidden="true"><use href="iconos.svg#buscar"/></svg>Explora</button>
+  <button type="button" data-ir='{"guardados":true}' data-nav="guardados"><svg class="i" aria-hidden="true"><use href="iconos.svg#corazon"/></svg>Guardados</button>
+  <a href="https://github.com/crafter-station/awesome-ecosistema-arequipa/issues/new"><svg class="i" aria-hidden="true"><use href="iconos.svg#sumar"/></svg>Sumar</a>
+</nav>
+
+<dialog id="buscar-m" aria-label="Buscar"></dialog>
+<dialog id="ficha" aria-labelledby="f-nombre"></dialog>
+<div id="aviso" role="status"></div>
+<noscript><p class="wrap">El directorio necesita JavaScript. También puedes leerlo en el README del repositorio.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
